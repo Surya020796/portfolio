@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneFit Connect | Team 4 Project Site</title>
+<meta name="description" content="OneFit Connect: one shared booking and reporting platform for a three-location fitness chain. Team 4, Saint Louis University.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#12284C;--ink:#1D2B44;--muted:#5E6E8A;--blue:#2F6FDB;--org:#F2A33A;--teal:#14A38B;--bg:#F3F6FB;--card:#fff;--rule:#DDE5F1;--sky:#DCE8FA;--shadow:0 1px 2px rgba(18,40,76,.06),0 8px 22px rgba(18,40,76,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--navy);line-height:1.1;margin:0}
+a{color:var(--blue)}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 20px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Barlow Condensed",Arial,sans-serif;font-size:21px;color:var(--navy);margin-right:14px;letter-spacing:.3px}
+nav a{text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:99px}
+nav a:hover,nav a.on{background:var(--sky);color:var(--blue)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#12284C,#1D3F77 70%,#2F6FDB);color:#fff;padding:70px 0 60px}
+.hero h1{color:#fff;font-size:clamp(44px,8vw,84px);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--org)}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);color:#D6E2F6;max-width:760px;margin:14px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 14px;font-size:13.5px;color:#E8F0FD}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;background:var(--org);color:#12284C}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.line{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+section{padding:54px 0 6px}
+.eyebrow{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:6px}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+h3{font-size:25px;margin:26px 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 22px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:22px 24px;border:1px solid var(--rule)}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stat{padding:18px 20px}.stat b{display:block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:42px;color:var(--blue);line-height:1}
+.stat span{display:block;font-weight:600;margin-top:6px}.stat small{color:var(--muted);display:block}
+.stat.o b{color:#D98A1F}.stat.t b{color:var(--teal)}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}tr:nth-child(even) td{background:#F8FAFD}
+td.c,th.c{text-align:center}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--rule)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.pill.b{background:#FDF0DC;color:#9A5A00}.pill.a{background:#E3EDFC;color:#1F57B8}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.tl div{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.tl b{display:block;color:var(--blue);font-size:12.5px;letter-spacing:1px;text-transform:uppercase}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.team div{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.frame{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.frame .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#F8FAFD;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600}
+.frame iframe{display:block;width:100%;height:640px;border:0}
+.note{background:#FFF8E5;border:1px solid #F0D58A;border-radius:12px;padding:12px 16px;font-size:14.5px;color:#5c4400;margin:16px 0}
+.insight{border-left:4px solid var(--blue);background:#fff;border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.insight b{color:var(--navy)}
+footer{margin-top:60px;background:var(--navy);color:#B9C7E0;padding:30px 0;font-size:14px}
+footer a{color:#FFB48A}
+.sp{height:18px}
+@media(max-width:900px){.g3,.g4,.tl,.team{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g3,.g4,.tl,.team{grid-template-columns:1fr}.frame iframe{height:520px}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>OneFit Connect</b>
+<a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#dashboard">Dashboard</a><a href="#solution">Solution</a><a href="#app">App</a><a href="#benefits">Benefits</a><a href="#ethics">Ethics</a><a href="#lessons">Lessons</a><a href="#appendix">Appendix</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="eyebrow" style="color:#FFB48A">Master's Research Project | Team 4</div>
+<h1>OneFit <em>Connect</em></h1>
+<p class="lead">One shared booking, check-in and reporting platform for a three-location fitness chain: Downtown, Central West End and Clayton.</p>
+<div class="chips"><span class="chip">Saint Louis University</span><span class="chip">Information Systems</span><span class="chip">2,700 sessions analyzed</span><span class="chip">3 locations, 6 class types</span></div>
+<div class="btns"><a class="btn" href="https://surya020796.github.io/final_app/" target="_blank" rel="noopener">Open the app</a><a class="btn ghost" href="https://surya020796.github.io/final_dashboard/" target="_blank" rel="noopener">Open the dashboard</a><a class="btn ghost" href="OneFit_Connect_Case_Study_Report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></div>
+<div class="sp"></div>
+<div class="team" style="margin-top:34px">
+<div style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none"><div class="av" style="background:var(--blue)">SK</div><b>Sree Kavya</b><br><small>Project Manager</small></div>
+<div style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none"><div class="av" style="background:var(--org);color:#12284C">S</div><b>Siddhartha</b><br><small>Business Analyst</small></div>
+<div style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none"><div class="av" style="background:var(--teal)">SS</div><b>Surya Sunder</b><br><small>Data Analyst</small></div>
+<div style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none"><div class="av" style="background:var(--blue)">KV</div><b>Krishna Vamsi</b><br><small>System Architect</small></div>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="summary">
+<div class="eyebrow">Executive summary</div><h2>The short version</h2>
+<div class="card">
+<p>The Fitness Chain runs three studios under one brand, but each location uses a different tool: a scheduling app, a shared spreadsheet and a manual front-desk log. A membership works only at its home location, records are not shared, and nobody sees the whole business. Using a synthetic dataset of 2,700 class sessions (January to June 2026), we measured the cost. A total of 4,537 cross-location booking requests were denied, over half of them in rooms with a quarter or more of their seats empty. Off-peak classes were only 48.6% full, 10.9% of sessions carried a record error that lowered ratings, and the churn-risk share of attendees climbed from 13.6% to 18.5%.</p>
+<p>We propose OneFit Connect, a shared booking, check-in and reporting layer that connects the three tools without taking local scheduling control away from managers. Members get one membership at all three locations. Staff get one-tap check-in, validated records and reminders. Managers get one dashboard with revenue, class popularity, staff ratings and an explainable churn-risk score. We built a working prototype app and two dashboards. A rule-based simulation of a second 2,700-session dataset projects off-peak utilization rising from 48.6% to 53.3%, turned-away requests falling 32.5%, churn-risk share falling from 16.0% to 11.9%, and margin rising from 23.7% to 25.0% after paying $14,400 of platform cost. These are projections, not measured results, so a one-location pilot is the next step.</p>
+</div>
+</section>
+
+<section id="problem">
+<div class="eyebrow">Problem context and stakeholders</div><h2>Three locations that cannot see each other</h2>
+<p class="sub">The Fitness Chain has 15 instructors and six class types: Spin, HIIT, Strength, Pilates, Yoga and Zumba. Each location schedules, records attendance and manages members on its own. Our baseline is 2,700 synthetic sessions from January 1 to June 30, 2026.</p>
+<div class="grid g4">
+<div class="card stat"><b>4,537</b><span>requests turned away</span><small>53% in rooms with empty seats</small></div>
+<div class="card stat o"><b>48.6%</b><span>off-peak seats filled</span><small>Peak classes are 79.7% full</small></div>
+<div class="card stat t"><b>10.9%</b><span>sessions with a record error</span><small>Rated 4.04 against 4.57</small></div>
+<div class="card stat"><b>16.0%</b><span>churn-risk share</span><small>13.6% in Jan, 18.5% in Jun</small></div>
+</div>
+<h3>Stakeholders and pain points</h3>
+<div class="grid g3">
+<div class="card"><b>Members</b><br>Cannot book at another location, and the experience differs from site to site.</div>
+<div class="card"><b>Front-desk staff</b><br>Re-type bookings by hand, which drives errors and no-shows (10% Downtown, 16% Central West End, 22% Clayton).</div>
+<div class="card"><b>Location managers</b><br>See only their own site, so empty off-peak rooms and rising churn go unnoticed.</div>
+<div class="card"><b>Instructors</b><br>The busiest teaches three times as many sessions as the lightest, and load is unrelated to utilization.</div>
+<div class="card"><b>Owner and leadership</b><br>Three disconnected reports and no common view of attendance, revenue or turnover.</div>
+<div class="card"><b>Scope</b><br>Booking, attendance, instructor and reporting data. Out of scope: pricing, payroll payments, health records and opening or closing sites.</div>
+</div>
+</section>
+
+<section id="research">
+<div class="eyebrow">Research and insights</div><h2>What the evidence says</h2>
+<div class="grid g2">
+<div class="card"><h3 style="margin-top:0">Retention is the main risk</h3><p>Average annual retention is 66.4%, and most gyms lose half of new members within six months. Resolutions fade from the second Friday of January, which is why our demand falls from 1.30 times in January to 0.86 times in June.</p></div>
+<div class="card"><h3 style="margin-top:0">Access across sites increases use</h3><p>Members with access to several operators visited 6.5 times a month against 3.5 for single-operator members. This is the evidence behind a shared membership.</p></div>
+<div class="card"><h3 style="margin-top:0">Errors and no-shows are reducible</h3><p>Validated entry leaves about one thirtieth of the errors of visual checking, and text reminders raise attendance by a factor of 1.14. That reminder evidence comes from healthcare, so we flag it as indirect.</p></div>
+<div class="card"><h3 style="margin-top:0">Reaching out works</h3><p>Any interaction with an at-risk member can cut drop-out by nearly 10%, and re-engaged inactive members were 45% less likely to cancel.</p></div>
+</div>
+<div class="note">The median fitness facility earns a 23.6% EBITDA margin and our baseline is 23.7%, so empty seats and denied bookings are lost profit from a business with no slack. Full references are in the <a href="OneFit_Connect_Case_Study_Report.pdf" target="_blank" rel="noopener">report</a>.</div>
+</section>
+
+<section id="dashboard">
+<div class="eyebrow">Dashboard and data analysis</div><h2>What the data shows</h2>
+<p class="sub">The dashboard has five tabs: Overview, Analysis, Before vs After, Data Explorer and Utilization Deep Dive. Every chart uses three colours: orange for before, blue for after and teal for a third series.</p>
+
+<h3>Data flow</h3>
+<div class="card"><div class="grid g4" style="text-align:center">
+<div><b>1. Generate</b><br><small>Python builds 2,700 rule-based sessions, 16 variables, fixed seed</small></div>
+<div><b>2. Validate</b><br><small>pandas checks: no nulls, no duplicates, attendance never above bookings</small></div>
+<div><b>3. Aggregate</b><br><small>Totals by location, month, class and peak flag go into one summary file</small></div>
+<div><b>4. Visualize</b><br><small>Chart.js draws every chart, so each number traces back to sessions</small></div>
+</div></div>
+
+<h3>Key insights from the initial data</h3>
+<div class="grid g2">
+<figure><img src="a_util.jpg" alt="Utilization peak vs off-peak by location" loading="lazy"><figcaption><b>Seats:</b> peak is already near full, off-peak is where seats go empty, and Clayton has the most empty off-peak seats.</figcaption></figure>
+<figure><img src="a_turned.jpg" alt="Turned-away requests by location and month" loading="lazy"><figcaption><b>Demand turned away:</b> every location refuses members every month, even when rooms have empty seats.</figcaption></figure>
+</div>
+<div class="sp"></div>
+<figure><img src="surprise.jpg" alt="Utilization versus profit by class type" loading="lazy"><figcaption><b>The surprise:</b> Spin is the fullest class (70.9%) but earns only $7 a session. Yoga fills 60.9% and earns $67. Small 20-seat Spin rooms cannot pay for themselves even when full.</figcaption></figure>
+<div class="sp"></div>
+<div class="grid g2">
+<figure><img src="a_err.jpg" alt="Record errors by location" loading="lazy"><figcaption><b>Record errors</b> rise with how manual the tool is: 4.0%, 11.1% and 17.7%. A session with an error is rated 4.04 against 4.57.</figcaption></figure>
+<figure><img src="a_churn.jpg" alt="Churn risk by month" loading="lazy"><figcaption><b>Churn risk</b> climbs every month from 13.6% to 18.5%, and no single location can see it.</figcaption></figure>
+</div>
+<div class="sp"></div>
+<div class="frame"><div class="bar"><span>Live dashboard</span><a href="https://surya020796.github.io/final_dashboard/" target="_blank" rel="noopener">Open in a new tab</a></div>
+<iframe src="https://surya020796.github.io/final_dashboard/" title="OneFit Connect dashboard" loading="lazy"></iframe></div>
+</section>
+
+<section id="solution">
+<div class="eyebrow">Proposed solution</div><h2>OneFit Connect</h2>
+<p class="sub">One booking database and one Booking API sit behind three role-based apps and an explainable churn engine. Each manager keeps control of the local schedule. Only booking, attendance and reporting data are shared.</p>
+<div class="grid g2">
+<figure><img src="ea_target.jpg" alt="Enterprise architecture target state" loading="lazy"><figcaption><b>Enterprise architecture (target state):</b> business processes, data analysis, the Booking App and Manager Dashboard, and the technology layer.</figcaption></figure>
+<figure><img src="ea_blocks.jpg" alt="Solution building blocks" loading="lazy"><figcaption><b>Building blocks:</b> Mindbody, AWS RDS, scikit-learn, Metabase, Twilio, Firebase and BambooHR with four integrations. The prototype uses browser storage in place of RDS.</figcaption></figure>
+</div>
+<div class="sp"></div>
+<figure><img src="erd.jpg" alt="Entity relationship diagram" loading="lazy"><figcaption><b>Data structure:</b> a star schema with fact_class_sessions linked to location, instructor, class type and error type dimensions.</figcaption></figure>
+
+<h3>KPIs (metrics for success)</h3>
+<div class="tw"><table>
+<tr><th>KPI</th><th class="c">Before</th><th class="c">After (simulated)</th><th class="c">Week 16 target</th></tr>
+<tr><td>Off-peak seat utilization</td><td class="c">48.6%</td><td class="c">53.3%</td><td class="c">65% or higher</td></tr>
+<tr><td>Seat utilization rate</td><td class="c">63.9%</td><td class="c">68.5%</td><td class="c">not set</td></tr>
+<tr><td>Cross-location requests turned away</td><td class="c">4,537</td><td class="c">3,063</td><td class="c">not set</td></tr>
+<tr><td>Churn-risk share of attendees</td><td class="c">16.0%</td><td class="c">11.9%</td><td class="c">below 12%</td></tr>
+<tr><td>Average member rating</td><td class="c">4.51</td><td class="c">4.56</td><td class="c">4.65 or higher</td></tr>
+<tr><td>Session profit margin</td><td class="c">23.7%</td><td class="c">25.0%</td><td class="c">28% or higher</td></tr>
+<tr><td>Record accuracy</td><td class="c">89.1%</td><td class="c">98.1%</td><td class="c">97% or higher</td></tr>
+</table></div>
+
+<h3>Project roadmap</h3>
+<div class="tl">
+<div><b>Week 2</b>Problem statement and scope</div><div><b>Week 4</b>Industry research</div><div><b>Week 6</b>Charter and KPI baseline</div><div><b>Week 8</b>Synthetic dataset and ERD</div>
+<div><b>Week 10</b>Solution design</div><div><b>Week 12</b>Prototype build</div><div><b>Week 14</b>Review and testing</div><div><b>Week 16</b>Final presentation</div>
+</div>
+
+<h3>Project charter (summary)</h3>
+<div class="tw"><table>
+<tr><th style="width:24%">Item</th><th>Content</th></tr>
+<tr><td>Objective</td><td>One shared view of bookings, attendance and instructor activity across Downtown, Central West End and Clayton, without taking scheduling control from any location.</td></tr>
+<tr><td>Assumptions</td><td>Each location keeps its own manager and schedule; synthetic data only; $0 tool budget and no dedicated IT staff; phased rollout.</td></tr>
+<tr><td>In scope</td><td>Booking and attendance records, cross-location requests, instructor workload, class revenue and cost, ratings and churn-risk signals.</td></tr>
+<tr><td>Out of scope</td><td>Opening or relocating a location, membership pricing, payroll processing, medical or health records, full production deployment.</td></tr>
+<tr><td>Key risks</td><td>Resistance to change (phase the rollout), privacy (stay on synthetic data), uneven technology comfort (training), scope creep (change request).</td></tr>
+</table></div>
+
+<h3>Responsibility matrix (RACI)</h3>
+<p class="sub" style="margin-bottom:10px">R = responsible, A = accountable, C = consulted, I = informed.</p>
+<div class="tw"><table>
+<tr><th>Task</th><th class="c">Sree Kavya</th><th class="c">Siddhartha</th><th class="c">Surya Sunder</th><th class="c">Krishna Vamsi</th></tr>
+<tr><td>Problem statement and scope</td><td class="c">A</td><td class="c">R</td><td class="c">C</td><td class="c">C</td></tr>
+<tr><td>Research and sources</td><td class="c">A</td><td class="c">R</td><td class="c">C</td><td class="c">I</td></tr>
+<tr><td>Charter and KPI definitions</td><td class="c">A/R</td><td class="c">R</td><td class="c">C</td><td class="c">C</td></tr>
+<tr><td>Synthetic dataset and rules</td><td class="c">C</td><td class="c">C</td><td class="c">A/R</td><td class="c">I</td></tr>
+<tr><td>ERD and data structure</td><td class="c">I</td><td class="c">C</td><td class="c">R</td><td class="c">A</td></tr>
+<tr><td>Enterprise architecture</td><td class="c">C</td><td class="c">C</td><td class="c">I</td><td class="c">A/R</td></tr>
+<tr><td>Prototype app</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">R</td></tr>
+<tr><td>Dashboard and simulation</td><td class="c">C</td><td class="c">C</td><td class="c">A/R</td><td class="c">C</td></tr>
+<tr><td>Report, site and presentation</td><td class="c">A/R</td><td class="c">R</td><td class="c">R</td><td class="c">R</td></tr>
+</table></div>
+</section>
+
+<section id="app">
+<div class="eyebrow">Solution app</div><h2>The working prototype</h2>
+<p class="sub">A no-password click-through app with three portals that read and write one shared set of records. Demo data is synthetic and stays in your browser.</p>
+<div class="grid g3">
+<div class="card"><h3 style="margin-top:0">Member</h3><ul><li>Circular photo tabs: Home, Book a Class, My Bookings, Inbox, My Activity, Profile</li><li>Pick a location, then a class type, then a class card with seats left</li><li>My Bookings as cards: upcoming, attended, cancelled</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Front desk</h3><ul><li>One card per class with time and registered count</li><li>Open a class to see attended, no-show and total booked</li><li>Select the no-shows, send a reminder, mark attendance complete</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Manager</h3><ul><li>Overview, Revenue, Staff information, Add new class, Member churn</li><li>Members per location, most and fewest booked class types</li><li>Create Zumba or Meditation, see who is doing well or needs coaching</li></ul></div>
+</div>
+<div class="sp"></div>
+<div class="frame"><div class="bar"><span>Live app</span><a href="https://surya020796.github.io/final_app/" target="_blank" rel="noopener">Open in a new tab</a></div>
+<iframe src="https://surya020796.github.io/final_app/" title="OneFit Connect prototype app" loading="lazy"></iframe></div>
+<h3>How it addresses the challenges</h3>
+<div class="tw"><table>
+<tr><th>Challenge from the data</th><th>What the app does</th></tr>
+<tr><td>Members turned away at other locations</td><td>One membership and a Book a Class flow across all three locations</td></tr>
+<tr><td>Empty off-peak rooms</td><td>Seats left on every class card, plus manager views of popularity by class type and location</td></tr>
+<tr><td>Record errors and no-shows</td><td>Booking rules block duplicates and conflicts; staff mark no-shows and send reminders</td></tr>
+<tr><td>Churn nobody can see</td><td>Member churn tab: one card per location with the number of high-risk members and the reasons</td></tr>
+<tr><td>No view of how locations and staff perform</td><td>Revenue, estimated profit and customer ratings per location and per staff member</td></tr>
+</table></div>
+<h3>Screens</h3>
+<div class="grid g2">
+<figure><img src="app_book.jpg" alt="Member booking and staff roster" loading="lazy"><figcaption>Member Book a Class (left) and the staff class roster with a reminder option (right).</figcaption></figure>
+<figure><img src="app_staff.jpg" alt="Staff class cards" loading="lazy"><figcaption>Staff portal: one card per class with registered and no-show counts.</figcaption></figure>
+<figure><img src="app_manager.jpg" alt="Manager overview" loading="lazy"><figcaption>Manager overview: members per location and class popularity.</figcaption></figure>
+<figure><img src="app_churn.jpg" alt="Member churn" loading="lazy"><figcaption>Member churn: one card per location with high, medium and low risk members.</figcaption></figure>
+<figure><img src="app_revenue.jpg" alt="Revenue" loading="lazy"><figcaption>Revenue and profit per location. Costs are sample-scale assumptions the manager can edit.</figcaption></figure>
+<figure><img src="app_staffinfo.jpg" alt="Staff information" loading="lazy"><figcaption>Staff information: staff per location, customer ratings, top performers and coaching needs.</figcaption></figure>
+</div>
+</section>
+
+<section id="benefits">
+<div class="eyebrow">Benefits of the solution</div><h2>Data 1 vs Data 2</h2>
+<p class="sub">Data 2 keeps the same 2,700 sessions and 16 columns and applies five documented rules. The comparison uses the same formulas for both datasets, so any change comes from the solution.</p>
+<figure><img src="overview.jpg" alt="Before vs after KPI cards" loading="lazy"><figcaption>Six KPI cards: orange is before, blue is after (projected).</figcaption></figure>
+<div class="sp"></div>
+<div class="grid g4">
+<div class="card stat"><b>-32%</b><span>turned-away requests</span><small>1,474 become bookings</small></div>
+<div class="card stat t"><b>+3,560</b><span>visits, no new classes</span><small>Off-peak fill 48.6% to 53.3%</small></div>
+<div class="card stat"><b>-4.1 pts</b><span>churn-risk share</span><small>16.0% to 11.9%</small></div>
+<div class="card stat t"><b>+$13.8K</b><span>profit after platform cost</span><small>$106,413 to $120,252</small></div>
+</div>
+<div class="sp"></div>
+<figure><img src="ba_charts.jpg" alt="Churn and margin before and after" loading="lazy"><figcaption>The after line stays below the before line in every month for churn risk. Margin gains are largest at the weakest location.</figcaption></figure>
+<h3>The five rules behind Data 2</h3>
+<div class="tw"><table>
+<tr><th>Rule</th><th>Change</th><th>Evidence</th></tr>
+<tr><td>R1</td><td>Validation prevents 80% of record errors</td><td>Data-entry accuracy research</td></tr>
+<tr><td>R2</td><td>60% of turned-away requests become bookings where seats are free</td><td>Direction only (multi-site access evidence). Our weakest rule</td></tr>
+<tr><td>R3</td><td>Reminders recover 25% of no-shows</td><td>Cochrane review (healthcare)</td></tr>
+<tr><td>R4</td><td>Staff outreach cuts churn-risk attendees by 20%</td><td>Retention research</td></tr>
+<tr><td>R5</td><td>$14,400 platform cost added over six months</td><td>Team budget estimate</td></tr>
+</table></div>
+<div class="note"><b>Limits:</b> Data 2 is a projection, not a measurement. Three KPIs stay below their Week 16 targets, and margin would fall below the baseline if every effect were half as large, because platform cost is fixed. Spin remains the weak spot: its margin only moves from 5.2% to 6.7%.</div>
+</section>
+
+<section id="ethics">
+<div class="eyebrow">Ethical and social considerations</div><h2>Using the data responsibly</h2>
+<div class="grid g2">
+<div class="card"><b>Privacy</b><p>The prototype uses synthetic data only. A live pilot would need consent, collection limited to booking, attendance and contact details, role-based access and encryption. Health data stays out of scope.</p></div>
+<div class="card"><b>Fairness</b><p>The churn score uses behaviour, not age, gender or other traits. It can flag members who are ill or travelling, so it only prompts a human to reach out and never triggers a penalty. Every score shows its reasons.</p></div>
+<div class="card"><b>Inclusion</b><p>Locations differ in technology comfort, so rollout is phased with training, and the front desk keeps a way to book for members without a smartphone. Accessibility testing is part of the pilot.</p></div>
+<div class="card"><b>Honesty and sustainability</b><p>Filling existing off-peak classes uses rooms and staff already paid for. Results are labelled as projections everywhere, and utilization is never used to score instructors.</p></div>
+</div>
+</section>
+
+<section id="lessons">
+<div class="eyebrow">Lessons learned and team reflection</div><h2>What we learned</h2>
+<div class="grid g2">
+<div class="insight"><b>Tie every assumption to a source</b> and say when the source is weak. Our weakest rule, R2, is flagged openly.</div>
+<div class="insight"><b>Use one formula for every KPI</b> and both datasets, or the comparison is not credible.</div>
+<div class="insight"><b>Keep documents consistent</b> as the project changes. Several numbers needed rechecking after revisions.</div>
+<div class="insight"><b>A polished dashboard can hide a weak assumption</b>, so we put the limits next to the results.</div>
+</div>
+<p>Feedback changed the work several times. The dashboard grew from a baseline story into a Before vs After comparison with combined graphs. The prototype grew from a click-through into a working app with a card-based member portal, a staff attendance and reminder flow, and a five-tab manager portal.</p>
+<h3>Next steps</h3>
+<ul><li>Pilot at one location (Clayton has the most manual tool and the most room to improve) and compare weekly KPIs with its own baseline.</li><li>Measure the real conversion of turned-away requests to replace assumption R2.</li><li>Check the churn score against actual cancellations.</li><li>Review Spin pricing, capacity and cost, since the platform alone does not fix it.</li><li>Complete privacy and accessibility reviews, then explore Mindbody and Twilio for production.</li></ul>
+</section>
+
+<section id="appendix">
+<div class="eyebrow">Appendix</div><h2>Files and links</h2>
+<div class="grid g3">
+<div class="card"><b>Case study report</b><p>The full written report with references and appendices.</p><a class="btn blue" href="OneFit_Connect_Case_Study_Report.pdf" target="_blank" rel="noopener">Open PDF</a></div>
+<div class="card"><b>Live app</b><p>The working prototype with all three portals.</p><a class="btn blue" href="https://surya020796.github.io/final_app/" target="_blank" rel="noopener">Open app</a></div>
+<div class="card"><b>Live dashboard and datasets</b><p>Dashboard, both session CSVs, the Excel workbook and the Python scripts that generate the data.</p><a class="btn blue" href="https://surya020796.github.io/final_dashboard/" target="_blank" rel="noopener">Open dashboard</a></div>
+</div>
+<div class="note" style="margin-top:18px"><b>AI use statement:</b> we used Claude, an AI assistant from Anthropic, as a working tool to help write the data-generation program, build the dashboards, app and workbook, extract figures from sources and draft wording. The team chose the KPIs and the solution design, decided which variables to change, and reviewed the rules and results. The team is responsible for this submission.</div>
+</section>
+</main>
+
+<footer><div class="wrap">Team 4: Sree Kavya, Siddhartha, Surya Sunder, Krishna Vamsi. Information Systems, Saint Louis University. Synthetic data; the after figures are projections.</div></footer>
+
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('nav a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+window.addEventListener('scroll',upd,{passive:true});upd()})();
+</script>
+</body>
+</html>
