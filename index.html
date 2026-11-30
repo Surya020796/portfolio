@@ -161,8 +161,8 @@ footer a{color:#FFB48A}
 <div class="eyebrow">Proposed solution</div><h2>OneFit Connect</h2>
 <p class="sub">One booking database and one Booking API sit behind three role-based apps and an explainable churn engine. Each manager keeps control of the local schedule. Only booking, attendance and reporting data are shared.</p>
 <div class="grid g2">
-<figure><img src="ea_target.jpg" alt="Enterprise architecture target state" loading="lazy"><figcaption><b>Enterprise architecture (target state):</b> business processes, data analysis, the Booking App and Manager Dashboard, and the technology layer.</figcaption></figure>
-<figure><img src="ea_blocks.jpg" alt="Solution building blocks" loading="lazy"><figcaption><b>Building blocks:</b> Mindbody, AWS RDS, scikit-learn, Metabase, Twilio, Firebase and BambooHR with four integrations. The prototype uses browser storage in place of RDS.</figcaption></figure>
+<figure><img src="ea_target.jpg" alt="Enterprise architecture target state" loading="lazy"><figcaption><b>Enterprise architecture (target state):</b> four layers. The Member, Staff and Manager apps reach one shared database (bookings, class schedule, attendance, ratings, churn scores) only through the Booking API. The Churn engine and Notification service use the same data.</figcaption></figure>
+<figure><img src="ea_blocks.jpg" alt="Solution building blocks" loading="lazy"><figcaption><b>Building blocks:</b> each component with the product that implements it (AWS Elastic Beanstalk Booking API, AWS RDS, scikit-learn, Metabase, Twilio, Firebase, BambooHR) and eight numbered connections. One booking system, built on AWS, so Mindbody is not used. The prototype uses browser storage in place of RDS.</figcaption></figure>
 </div>
 <div class="sp"></div>
 <figure><img src="erd.jpg" alt="Entity relationship diagram" loading="lazy"><figcaption><b>Data structure:</b> a star schema with fact_class_sessions linked to location, instructor, class type and error type dimensions.</figcaption></figure>
@@ -287,7 +287,7 @@ footer a{color:#FFB48A}
 </div>
 <p>Feedback changed the work several times. The dashboard grew from a baseline story into a Before vs After comparison with combined graphs. The prototype grew from a click-through into a working app with a card-based member portal, a staff attendance and reminder flow, and a five-tab manager portal.</p>
 <h3>Next steps</h3>
-<ul><li>Pilot at one location (Clayton has the most manual tool and the most room to improve) and compare weekly KPIs with its own baseline.</li><li>Measure the real conversion of turned-away requests to replace assumption R2.</li><li>Check the churn score against actual cancellations.</li><li>Review Spin pricing, capacity and cost, since the platform alone does not fix it.</li><li>Complete privacy and accessibility reviews, then explore Mindbody and Twilio for production.</li></ul>
+<ul><li>Pilot at one location (Clayton has the most manual tool and the most room to improve) and compare weekly KPIs with its own baseline.</li><li>Measure the real conversion of turned-away requests to replace assumption R2.</li><li>Check the churn score against actual cancellations.</li><li>Review Spin pricing, capacity and cost, since the platform alone does not fix it.</li><li>Complete privacy and accessibility reviews, then plan the AWS build and a messaging partnership with Twilio for production.</li></ul>
 </section>
 
 <section id="appendix">
