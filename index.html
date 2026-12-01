@@ -130,7 +130,7 @@ footer a{color:#FFB48A}
 
 <section id="dashboard">
 <div class="eyebrow">Dashboard and data analysis</div><h2>What the data shows</h2>
-<p class="sub">The dashboard has five tabs: Overview, Analysis, Before vs After, Data Explorer and Utilization Deep Dive. Every chart uses three colours: orange for before, blue for after and teal for a third series.</p>
+<p class="sub">The dashboard has five tabs: Overview (with a definitions table), Analysis (14 charts), Before vs After, Data Explorer and Utilization Deep Dive. Every chart uses three colours: orange for before, blue for after and teal for a third series.</p>
 
 <h3>Data flow</h3>
 <div class="card"><div class="grid g4" style="text-align:center">
@@ -153,6 +153,21 @@ footer a{color:#FFB48A}
 <figure><img src="a_churn.jpg" alt="Churn risk by month" loading="lazy"><figcaption><b>Churn risk</b> climbs every month from 13.6% to 18.5%, and no single location can see it.</figcaption></figure>
 </div>
 <div class="sp"></div>
+<div class="grid g3">
+<figure><img src="a_errtypes.jpg" alt="Record errors by type" loading="lazy"><figcaption><b>Error types:</b> 295 sessions had a record error, from Attendance Mismatch (93) and Missing Sign-In (75) to Duplicate Booking, Wrong Class Listed and Overwritten Entry.</figcaption></figure>
+<figure><img src="a_dow.jpg" alt="Seat utilization by day of the week" loading="lazy"><figcaption><b>Day of week:</b> Sunday is the quietest day at 52.4% of seats filled, against 62% to 67% on the other days.</figcaption></figure>
+<figure><img src="a_classden.jpg" alt="Turned-away requests by class type" loading="lazy"><figcaption><b>Turned away by class:</b> members are refused in every class type, so the fix is a chain-wide membership.</figcaption></figure>
+</div>
+<div class="sp"></div>
+<h3>How the numbers are defined</h3>
+<div class="tw"><table>
+<tr><th>Measure</th><th>What it means</th><th>How it is calculated</th><th>Period</th></tr>
+<tr><td>Record error</td><td>A session whose record is wrong. Five types: Attendance Mismatch, Missing Sign-In, Duplicate Booking, Wrong Class Listed, Overwritten Entry.</td><td>Error rate = sessions with an error / all sessions (295 / 2,700 = 10.9%). Record accuracy = 100% minus the error rate (89.1% before, 98.1% after).</td><td>All 2,700 sessions, Jan to Jun 2026</td></tr>
+<tr><td>Cross-location request turned away</td><td>A member asked to book at a location other than home and was refused, because the membership is location-locked.</td><td>Sum of denied requests over all sessions: 4,537 before, 3,063 after (60% would book if a seat is free).</td><td>1 Jan to 30 Jun 2026, shown by month</td></tr>
+<tr><td>Seat utilization</td><td>Share of seats that were filled.</td><td>Attendance / capacity, summed over sessions.</td><td>Six months</td></tr>
+<tr><td>Churn-risk share</td><td>Share of attendees showing early signs of leaving.</td><td>Churn-risk attendees / attendance.</td><td>Six months, by month</td></tr>
+</table></div>
+<div class="sp"></div>
 <div class="frame"><div class="bar"><span>Live dashboard</span><a href="https://surya020796.github.io/onefit-connect-dashboard/" target="_blank" rel="noopener">Open in a new tab</a></div>
 <iframe src="https://surya020796.github.io/onefit-connect-dashboard/" title="OneFit Connect dashboard" loading="lazy"></iframe></div>
 </section>
@@ -160,10 +175,9 @@ footer a{color:#FFB48A}
 <section id="solution">
 <div class="eyebrow">Proposed solution</div><h2>OneFit Connect</h2>
 <p class="sub">One booking database and one Booking API sit behind three role-based apps and an explainable churn engine. Each manager keeps control of the local schedule. Only booking, attendance and reporting data are shared.</p>
-<div class="grid g2">
-<figure><img src="ea_target.jpg" alt="Enterprise architecture target state" loading="lazy"><figcaption><b>Enterprise architecture (target state):</b> data analysis feeds class scheduling. The Customer, Front desk and Management portals and the Dashboard reach one shared database (memberships, instructors, class schedule, bookings, attendance, ratings, insights) only through the Booking API. Technology: laptop and mobile, browser, operating system and the AWS cloud.</figcaption></figure>
-<figure><img src="ea_blocks.jpg" alt="Solution building blocks" loading="lazy"><figcaption><b>Building blocks:</b> 8 tools (React, AWS Elastic Beanstalk, AWS RDS, scikit-learn, Twilio, Firebase, Metabase, BambooHR), the component each implements, and 8 numbered integrations. One booking system, built on AWS, so Mindbody is not used. The prototype uses browser storage in place of RDS.</figcaption></figure>
-</div>
+<figure><img src="ea_target.jpg" alt="Enterprise architecture target state: processes, applications, data entities and technology" loading="lazy"><figcaption><b>Enterprise architecture (target state):</b> each business process is linked only to the apps it uses, and each data entity shows, with numbered badges, which apps use it. Data analysis feeds class scheduling. The portals and the Notification service reach the data through the Booking API; the Churn engine and the Dashboard read the database directly. Technology: laptop and mobile, browser, operating system and the AWS cloud.</figcaption></figure>
+<div class="sp"></div>
+<figure><img src="ea_blocks.jpg" alt="Solution building blocks: each product mapped to its component" loading="lazy"><figcaption><b>Building blocks:</b> the same components and connections as the target, each tagged with the product that implements it: React and React Native (portals), AWS Elastic Beanstalk (Booking API), AWS RDS (database), Twilio and Firebase (notifications), AWS Lambda with scikit-learn (churn engine), Metabase (dashboard) and BambooHR (staff records). 8 tools, 8 numbered integrations. One booking system, built on AWS, so Mindbody is not used. The prototype uses browser storage in place of RDS.</figcaption></figure>
 <div class="sp"></div>
 <figure><img src="erd.jpg" alt="Entity relationship diagram" loading="lazy"><figcaption><b>Data structure:</b> a star schema with fact_class_sessions linked to location, instructor, class type and error type dimensions.</figcaption></figure>
 
@@ -181,7 +195,7 @@ footer a{color:#FFB48A}
 
 <h3>Project roadmap</h3>
 <div class="tl">
-<div><b>Week 2</b>Problem statement and scope</div><div><b>Week 4</b>Industry research</div><div><b>Week 6</b>Charter and KPI baseline</div><div><b>Week 8</b>Synthetic dataset and ERD</div>
+<div><b>Week 2</b>Problem statement and scope</div><div><b>Week 4</b>Research, synthetic dataset and ERD (Weeks 3 to 5)</div><div><b>Week 6</b>Charter and KPI baseline</div><div><b>Week 8</b>Data analysis plan and KPI formulas</div>
 <div><b>Week 10</b>Solution design</div><div><b>Week 12</b>Prototype build</div><div><b>Week 14</b>Review and testing</div><div><b>Week 16</b>Final presentation</div>
 </div>
 
@@ -228,7 +242,7 @@ footer a{color:#FFB48A}
 <tr><td>Members turned away at other locations</td><td>One membership and a Book a Class flow across all three locations</td></tr>
 <tr><td>Empty off-peak rooms</td><td>Seats left on every class card, plus manager views of popularity by class type and location</td></tr>
 <tr><td>Record errors and no-shows</td><td>Booking rules block duplicates and conflicts; staff mark no-shows and send reminders</td></tr>
-<tr><td>Churn nobody can see</td><td>Member churn tab: one card per location with the number of high-risk members and the reasons</td></tr>
+<tr><td>Churn nobody can see</td><td>Member churn tab: one card per location with the number of high-risk members and the reasons, plus a search box to find any member by name or ID</td></tr>
 <tr><td>No view of how locations and staff perform</td><td>Revenue, estimated profit and customer ratings per location and per staff member</td></tr>
 </table></div>
 <h3>Screens</h3>
@@ -297,7 +311,7 @@ footer a{color:#FFB48A}
 <div class="card"><b>Live app</b><p>The working prototype with all three portals.</p><a class="btn blue" href="https://surya020796.github.io/final_app/" target="_blank" rel="noopener">Open app</a></div>
 <div class="card"><b>Live dashboard and datasets</b><p>Dashboard, both session CSVs, the Excel workbook and the Python scripts that generate the data.</p><a class="btn blue" href="https://surya020796.github.io/onefit-connect-dashboard/" target="_blank" rel="noopener">Open dashboard</a></div>
 </div>
-<div class="note" style="margin-top:18px"><b>AI use statement:</b> we used Claude, an AI assistant from Anthropic, as a working tool to help write the data-generation program, build the dashboards, app and workbook, extract figures from sources and draft wording. The team chose the KPIs and the solution design, decided which variables to change, and reviewed the rules and results. The team is responsible for this submission.</div>
+<div class="note" style="margin-top:18px"><b>AI use statement:</b> we used Claude, an AI assistant from Anthropic, as a working tool for this assignment. It helped us check whether our work was correct and point out mistakes, corrected our grammar and English wording, and helped us find and extract good research. It also helped us write the program that builds the datasets and build the dashboard, prototype and workbook. The team chose the KPIs and the solution design, decided which variables to change, and reviewed the rules, the sources and the results. The team is responsible for the final submission.</div>
 </section>
 </main>
 
